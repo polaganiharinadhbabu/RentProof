@@ -1,7 +1,9 @@
+import os
+
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 
 from app.database.database import Base, engine
-from fastapi.middleware.cors import CORSMiddleware
 from app.routes.user import router as user_router
 from app.routes.auth import router as auth_router
 from app.routes.service import router as service_router
@@ -21,15 +23,32 @@ try:
 except Exception as e:
     print(f"Warning: Could not create tables: {e}")
 
+
 app = FastAPI(title="RentProof API")
+
+
+# CORS configuration
+origins = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+]
+
+frontend_url = os.getenv("FRONTEND_URL")
+
+if frontend_url:
+    origins.append(frontend_url.rstrip("/"))
+
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+    allow_origins=origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
+
+# API routes
 app.include_router(user_router)
 app.include_router(auth_router)
 app.include_router(service_router)

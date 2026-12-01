@@ -41,7 +41,7 @@ function CustomerDashboard() {
         if (!token) return
 
         const res = await axios.get(
-          "http://127.0.0.1:8000/rental-requests/my-rental",
+          "https://rentproof-backend.onrender.com/rental-requests/my-rental",
           { headers: { Authorization: `Bearer ${token}` } }
         )
 

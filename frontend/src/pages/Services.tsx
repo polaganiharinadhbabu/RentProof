@@ -53,7 +53,7 @@ function Services() {
   useEffect(() => {
     const fetchServices = async () => {
       try {
-        const response = await axios.get("http://127.0.0.1:8000/services/")
+        const response = await axios.get("https://rentproof-backend.onrender.com/services/")
         setServices(response.data)
       } catch (error) {
         console.log("Failed to fetch services:", error)

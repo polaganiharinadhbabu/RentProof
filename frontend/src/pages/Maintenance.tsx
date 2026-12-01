@@ -72,7 +72,7 @@ function Maintenance() {
         return
       }
 
-      const res = await axios.get("http://127.0.0.1:8000/maintenance/", {
+      const res = await axios.get("https://rentproof-backend.onrender.com/maintenance/", {
         headers: { Authorization: `Bearer ${token}` },
       })
       setRequests(res.data)
@@ -111,7 +111,7 @@ function Maintenance() {
       const token = localStorage.getItem("access_token")
       // Save review
       await axios.post(
-        "http://127.0.0.1:8000/reviews/",
+        "https://rentproof-backend.onrender.com/reviews/",
         {
           booking_id: selectedRequest.id, // Using request ID
           rating: Number(rating),

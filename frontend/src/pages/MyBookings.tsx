@@ -40,7 +40,7 @@ function MyBookings() {
         const token = localStorage.getItem("access_token")
 
         const response = await axios.get(
-          "http://127.0.0.1:8000/bookings/",
+          "https://rentproof-backend.onrender.com/bookings/",
           {
             headers: {
               Authorization: `Bearer ${token}`,

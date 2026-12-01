@@ -65,7 +65,7 @@ function Properties() {
         params.max_rent = Number(budgetFilter)
       }
 
-      const res = await axios.get("http://127.0.0.1:8000/properties/", { params })
+      const res = await axios.get("https://rentproof-backend.onrender.com/properties/", { params })
       setProperties(res.data)
     } catch (error) {
       console.log("Failed to fetch properties:", error)

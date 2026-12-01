@@ -145,13 +145,13 @@ function OwnerDashboard() {
 
     try {
       const [propsRes, reqsRes, maintRes] = await Promise.all([
-        axios.get("http://127.0.0.1:8000/properties/my-properties", {
+        axios.get("https://rentproof-backend.onrender.com/properties/my-properties", {
           headers: { Authorization: `Bearer ${token}` },
         }),
-        axios.get("http://127.0.0.1:8000/rental-requests/", {
+        axios.get("https://rentproof-backend.onrender.com/rental-requests/", {
           headers: { Authorization: `Bearer ${token}` },
         }),
-        axios.get("http://127.0.0.1:8000/maintenance/", {
+        axios.get("https://rentproof-backend.onrender.com/maintenance/", {
           headers: { Authorization: `Bearer ${token}` },
         }),
       ])
@@ -181,7 +181,7 @@ function OwnerDashboard() {
 
     try {
       await axios.post(
-        "http://127.0.0.1:8000/properties/",
+        "https://rentproof-backend.onrender.com/properties/",
         {
           title: newTitle,
           location: newLocation,
@@ -230,7 +230,7 @@ function OwnerDashboard() {
     setUpdatingProperty(true)
     try {
       await axios.put(
-        `http://127.0.0.1:8000/properties/${editingProp.id}`,
+        `https://rentproof-backend.onrender.com/properties/${editingProp.id}`,
         {
           rent: Number(editRent),
           description: editDescription,
@@ -258,7 +258,7 @@ function OwnerDashboard() {
     }
 
     try {
-      await axios.delete(`http://127.0.0.1:8000/properties/${propId}`, {
+      await axios.delete(`https://rentproof-backend.onrender.com/properties/${propId}`, {
         headers: { Authorization: `Bearer ${token}` },
       })
       setMessage("Property deleted successfully.")
@@ -282,7 +282,7 @@ function OwnerDashboard() {
 
     try {
       await axios.put(
-        `http://127.0.0.1:8000/rental-requests/${selectedRequest.id}/approve`,
+        `https://rentproof-backend.onrender.com/rental-requests/${selectedRequest.id}/approve`,
         {},
         { headers: { Authorization: `Bearer ${token}` } }
       )
@@ -325,7 +325,7 @@ function OwnerDashboard() {
 
     try {
       await axios.put(
-        `http://127.0.0.1:8000/rental-requests/${selectedRequest.id}/reject`,
+        `https://rentproof-backend.onrender.com/rental-requests/${selectedRequest.id}/reject`,
         { reason },
         { headers: { Authorization: `Bearer ${token}` } }
       )

@@ -83,7 +83,7 @@ function Home() {
         params.max_rent = Number(budgetFilter)
       }
 
-      const res = await axios.get("http://127.0.0.1:8000/properties/", { params })
+      const res = await axios.get("https://rentproof-backend.onrender.com/properties/", { params })
       setProperties(res.data)
     } catch (err) {
       console.error("Failed to fetch properties:", err)
@@ -99,7 +99,7 @@ function Home() {
     const token = localStorage.getItem("access_token")
     if (token) {
       axios
-        .get("http://127.0.0.1:8000/rental-requests/my-rental", {
+        .get("https://rentproof-backend.onrender.com/rental-requests/my-rental", {
           headers: { Authorization: `Bearer ${token}` },
         })
         .then((res) => {

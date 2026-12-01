@@ -36,7 +36,7 @@ function Login({ onLogin }: LoginProps) {
 
     try {
       const response = await axios.post(
-        "http://127.0.0.1:8000/auth/login",
+        "https://rentproof-backend.onrender.com/auth/login",
         {
           email: email,
           password: password,

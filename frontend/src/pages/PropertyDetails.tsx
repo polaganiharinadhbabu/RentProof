@@ -76,7 +76,7 @@ function PropertyDetails() {
     const fetchProperty = async () => {
       try {
         const response = await axios.get(
-          `http://127.0.0.1:8000/properties/${propertyId}`
+          `https://rentproof-backend.onrender.com/properties/${propertyId}`
         )
         setProperty(response.data)
         setActiveImage(response.data.image_url)
@@ -98,7 +98,7 @@ function PropertyDetails() {
     setMessage("")
     try {
       const response = await axios.post(
-        "http://127.0.0.1:8000/rental-requests/",
+        "https://rentproof-backend.onrender.com/rental-requests/",
         { property_id: Number(propertyId) },
         { headers: { Authorization: `Bearer ${token}` } }
       )

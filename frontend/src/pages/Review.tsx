@@ -36,7 +36,7 @@ function Review() {
       const token = localStorage.getItem("access_token")
 
       const response = await axios.post(
-        "http://127.0.0.1:8000/reviews/",
+        "https://rentproof-backend.onrender.com/reviews/",
         {
           booking_id: Number(bookingId),
           rating: Number(rating),

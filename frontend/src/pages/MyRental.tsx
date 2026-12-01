@@ -76,7 +76,7 @@ function MyRental() {
 
       // 1. Fetch active rental lease
       const rentalRes = await axios.get(
-        "http://127.0.0.1:8000/rental-requests/my-rental",
+        "https://rentproof-backend.onrender.com/rental-requests/my-rental",
         { headers: { Authorization: `Bearer ${token}` } }
       )
 
@@ -88,7 +88,7 @@ function MyRental() {
 
       // 2. Fetch user's rental requests
       const requestsRes = await axios.get(
-        "http://127.0.0.1:8000/rental-requests/",
+        "https://rentproof-backend.onrender.com/rental-requests/",
         { headers: { Authorization: `Bearer ${token}` } }
       )
 

@@ -40,7 +40,7 @@ function BookingImageUpload() {
       formData.append("file", file)
 
       const response = await axios.post(
-        `http://127.0.0.1:8000/booking-images/${bookingId}`,
+        `https://rentproof-backend.onrender.com/booking-images/${bookingId}`,
         formData,
         {
           headers: {

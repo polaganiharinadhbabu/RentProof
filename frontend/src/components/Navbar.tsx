@@ -68,10 +68,10 @@ export function Navbar() {
     if (!token) return
     try {
       const [countRes, listRes] = await Promise.all([
-        axios.get("http://127.0.0.1:8000/notifications/unread-count", {
+        axios.get("https://rentproof-backend.onrender.com/notifications/unread-count", {
           headers: { Authorization: `Bearer ${token}` },
         }),
-        axios.get("http://127.0.0.1:8000/notifications/", {
+        axios.get("https://rentproof-backend.onrender.com/notifications/", {
           headers: { Authorization: `Bearer ${token}` },
         }),
       ])
@@ -84,7 +84,7 @@ export function Navbar() {
 
   const markNotificationRead = async (id: number, link: string | null) => {
     try {
-      await axios.put(`http://127.0.0.1:8000/notifications/${id}/read`, {}, {
+      await axios.put(`https://rentproof-backend.onrender.com/notifications/${id}/read`, {}, {
         headers: { Authorization: `Bearer ${token}` },
       })
       fetchNotifications()
@@ -98,7 +98,7 @@ export function Navbar() {
 
   const markAllRead = async () => {
     try {
-      await axios.put("http://127.0.0.1:8000/notifications/read-all", {}, {
+      await axios.put("https://rentproof-backend.onrender.com/notifications/read-all", {}, {
         headers: { Authorization: `Bearer ${token}` },
       })
       fetchNotifications()
@@ -126,7 +126,7 @@ export function Navbar() {
 
       // Fetch user profile from database to ensure fresh name/email
       axios
-        .get("http://127.0.0.1:8000/users/me", {
+        .get("https://rentproof-backend.onrender.com/users/me", {
           headers: { Authorization: `Bearer ${token}` },
         })
         .then((res) => {
@@ -144,7 +144,7 @@ export function Navbar() {
 
       // Check if tenant has active rental
       axios
-        .get("http://127.0.0.1:8000/rental-requests/my-rental", {
+        .get("https://rentproof-backend.onrender.com/rental-requests/my-rental", {
           headers: { Authorization: `Bearer ${token}` },
         })
         .then((res) => {

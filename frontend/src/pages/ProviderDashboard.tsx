@@ -87,13 +87,13 @@ function ProviderDashboard() {
       }
 
       // 1. Fetch regular service bookings
-      const bookingsRes = await axios.get("http://127.0.0.1:8000/bookings/", {
+      const bookingsRes = await axios.get("https://rentproof-backend.onrender.com/bookings/", {
         headers: { Authorization: `Bearer ${token}` },
       })
       setBookings(bookingsRes.data)
 
       // 2. Fetch maintenance jobs assigned to this provider
-      const maintenanceRes = await axios.get("http://127.0.0.1:8000/maintenance/", {
+      const maintenanceRes = await axios.get("https://rentproof-backend.onrender.com/maintenance/", {
         headers: { Authorization: `Bearer ${token}` },
       })
       setMaintenanceJobs(maintenanceRes.data)
@@ -110,7 +110,7 @@ function ProviderDashboard() {
     try {
       const token = localStorage.getItem("access_token")
       await axios.put(
-        `http://127.0.0.1:8000/bookings/${bookingId}/${action}`,
+        `https://rentproof-backend.onrender.com/bookings/${bookingId}/${action}`,
         {},
         { headers: { Authorization: `Bearer ${token}` } }
       )
@@ -126,7 +126,7 @@ function ProviderDashboard() {
     try {
       const token = localStorage.getItem("access_token")
       await axios.put(
-        `http://127.0.0.1:8000/maintenance/${jobId}/${action}`,
+        `https://rentproof-backend.onrender.com/maintenance/${jobId}/${action}`,
         {},
         { headers: { Authorization: `Bearer ${token}` } }
       )
@@ -156,7 +156,7 @@ function ProviderDashboard() {
       formData.append("photo", repairPhoto)
 
       await axios.post(
-        `http://127.0.0.1:8000/maintenance/${selectedJob.id}/upload-repair-photo`,
+        `https://rentproof-backend.onrender.com/maintenance/${selectedJob.id}/upload-repair-photo`,
         formData,
         {
           headers: {

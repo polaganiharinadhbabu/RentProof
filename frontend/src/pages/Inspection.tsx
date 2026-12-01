@@ -102,7 +102,7 @@ function Inspection() {
 
       // 1. Get active rental
       const rentalRes = await axios.get(
-        "http://127.0.0.1:8000/rental-requests/my-rental",
+        "https://rentproof-backend.onrender.com/rental-requests/my-rental",
         { headers: { Authorization: `Bearer ${token}` } }
       )
 
@@ -117,7 +117,7 @@ function Inspection() {
 
       // 2. Start or resume inspection
       const startRes = await axios.post(
-        "http://127.0.0.1:8000/inspections/",
+        "https://rentproof-backend.onrender.com/inspections/",
         { property_id: pId, inspection_type: "move_in" },
         { headers: { Authorization: `Bearer ${token}` } }
       )
@@ -126,7 +126,7 @@ function Inspection() {
 
       // 3. Fetch full inspection details
       const detailRes = await axios.get(
-        `http://127.0.0.1:8000/inspections/${inspectionId}`,
+        `https://rentproof-backend.onrender.com/inspections/${inspectionId}`,
         { headers: { Authorization: `Bearer ${token}` } }
       )
 
@@ -175,7 +175,7 @@ function Inspection() {
       }
 
       await axios.post(
-        `http://127.0.0.1:8000/inspections/${inspection.id}/rooms`,
+        `https://rentproof-backend.onrender.com/inspections/${inspection.id}/rooms`,
         formData,
         {
           headers: {
@@ -197,7 +197,7 @@ function Inspection() {
 
       // Refresh inspection details
       const detailRes = await axios.get(
-        `http://127.0.0.1:8000/inspections/${inspection.id}`,
+        `https://rentproof-backend.onrender.com/inspections/${inspection.id}`,
         { headers: { Authorization: `Bearer ${token}` } }
       )
       setInspection(detailRes.data)
@@ -217,7 +217,7 @@ function Inspection() {
     try {
       const token = localStorage.getItem("access_token")
       await axios.put(
-        `http://127.0.0.1:8000/inspections/${inspection.id}/complete`,
+        `https://rentproof-backend.onrender.com/inspections/${inspection.id}/complete`,
         {},
         { headers: { Authorization: `Bearer ${token}` } }
       )
@@ -226,7 +226,7 @@ function Inspection() {
       setMessageType("green")
 
       const detailRes = await axios.get(
-        `http://127.0.0.1:8000/inspections/${inspection.id}`,
+        `https://rentproof-backend.onrender.com/inspections/${inspection.id}`,
         { headers: { Authorization: `Bearer ${token}` } }
       )
       setInspection(detailRes.data)
